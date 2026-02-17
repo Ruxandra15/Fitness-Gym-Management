@@ -1,0 +1,34 @@
+﻿CREATE TABLE Clienti (
+    Id UNIQUEIDENTIFIER PRIMARY KEY,
+    Nume NVARCHAR(100),
+    Prenume NVARCHAR(100),
+    Email NVARCHAR(100),
+    Telefon NVARCHAR(20),
+    TipAbonament NVARCHAR(50)
+);
+
+CREATE TABLE Antrenori (
+    Id UNIQUEIDENTIFIER PRIMARY KEY,
+    Nume NVARCHAR(100),
+    Prenume NVARCHAR(100),
+    Specializare NVARCHAR(100),
+    Varsta INT
+);
+
+CREATE TABLE Rezervari (
+    Id UNIQUEIDENTIFIER PRIMARY KEY,
+    Data DATE NOT NULL,
+    Ora TIME NOT NULL,
+    ClientId UNIQUEIDENTIFIER,
+    InstructorId UNIQUEIDENTIFIER,
+    FOREIGN KEY (ClientId) REFERENCES Clienti(Id),
+    FOREIGN KEY (InstructorId) REFERENCES Antrenori(Id)
+);
+
+CREATE TABLE Utilizatori (
+    Id UNIQUEIDENTIFIER PRIMARY KEY,
+    Username NVARCHAR(100) NOT NULL,
+    Parola NVARCHAR(100) NOT NULL,
+    Rol NVARCHAR(50) NOT NULL,
+    RefId UNIQUEIDENTIFIER
+);
